@@ -10,11 +10,6 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     environment: user
-    env:
-      TY_ACCOUNTS: ${{ secrets.TY_ACCOUNTS }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      EXEC_THRESHOLD: ${{ secrets.EXEC_THRESHOLD }}
     steps:
       - name: 🔀 random delay 0-300 seconds
         run: sleep $((RANDOM % 301))
@@ -40,6 +35,20 @@ jobs:
           path: .token
           key: cloud189-token-${{ hashFiles('.token/*.json') }}
           restore-keys: cloud189-token-
+
+      - name: 🔧 Init env
+        env:
+          TY_ACCOUNTS: ${{ secrets.TY_ACCOUNTS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EXEC_THRESHOLD: ${{ secrets.EXEC_THRESHOLD }}
+        run: |
+          {
+            echo "TY_ACCOUNTS=$TY_ACCOUNTS"
+            echo "TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN"
+            echo "TELEGRAM_CHAT_ID=$TELEGRAM_CHAT_ID"
+            echo "EXEC_THRESHOLD=$EXEC_THRESHOLD"
+          } > .env
 
       - name: 📡 Init dependencies
         run: npm install
